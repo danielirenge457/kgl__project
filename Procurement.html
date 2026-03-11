@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procurement Page</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">Manager Panel</div>
+    <ul class="menu">
+        <li><a href="Dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="Sales.html"><i class="fas fa-chart-bar"></i><span>Sales</span></a></li>
+        <li class="active"><a href="Procurement.html"><i class="fas fa-briefcase"></i><span>Procurement</span></a></li>
+    </ul>
+    <div class="sidebar-logout">
+        <button onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+</div>
+<div class="main--content">
+
+    <div class="header--wrapper">
+        <div id="search--box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" placeholder="Search">
+        </div>
+
+        <div id="user--info">
+            <img src="userphoto.png" alt="User Photo">
+            <div class="user-details">
+                <span class="user-name"></span>
+                <span class="user-role"></span>
+            </div>
+            <select onchange="userSelection(this)">
+                <option value="">Account</option>
+                <option value="logout">Logout</option>
+            </select>
+        </div>
+    </div>
+
+    <h2 class="section-title">Procurement Management</h2>
+
+    <button id="addProcBtn" class="view-btn">Add New Procurement</button>
+
+    <div id="procModal" class="modal">
+        <div class="modal-content form-content">
+            <h3>Procurement Entry Form</h3>
+            <form id="procForm">
+
+                <fieldset>
+                    <legend>Supplier Information</legend>
+                    <label for="supplierName">Supplier Name *</label>
+                    <input type="text" id="supplierName" required>
+
+                    <label for="supplierContact">Supplier Contact *</label>
+                    <input type="tel" id="supplierContact" required placeholder="+256..." pattern="[\d+\- ]{7,}">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Purchase Details</legend>
+                    <label for="purchaseDate">Purchase Date *</label>
+                    <input type="date" id="purchaseDate" required>
+
+                    <label for="invoiceNumber">Invoice Number *</label>
+                    <input type="text" id="invoiceNumber" required>
+
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" required>
+
+                    <label for="productCategory">Product Category *</label>
+                    <select id="productCategory" required>
+                        <option value="">Select category</option>
+                        <option>Electronics</option>
+                        <option>Furniture</option>
+                        <option>Stationery</option>
+                        <option>Groceries</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label for="quantity">Quantity *</label>
+                    <input type="number" id="quantity" min="1" required>
+
+                    <label for="unitPrice">Unit Price *</label>
+                    <input type="number" id="unitPrice" step="0.01" min="0" required>
+
+                    <label for="totalAmount">Total Amount</label>
+                    <input type="number" id="totalAmount" readonly>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Payment Information</legend>
+                    <label>Payment Method *</label>
+                    <div class="radio">
+                        <label><input type="radio" name="paymentMethod" required> Cash</label>
+                        <label><input type="radio" name="paymentMethod" required> Mobile Money</label>
+                        <label><input type="radio" name="paymentMethod" required> Bank Transfer</label>
+                        <label><input type="radio" name="paymentMethod" required> Credit</label>
+                    </div>
+
+                    <label>Payment Status *</label>
+                    <div class="radio">
+                        <label><input type="radio" name="paymentStatus" required> Paid</label>
+                        <label><input type="radio" name="paymentStatus" required> Pending</label>
+                        <label><input type="radio" name="paymentStatus" required> Partial</label>
+                    </div>
+
+                    <label for="deliveryDate">Delivery Date *</label>
+                    <input type="date" id="deliveryDate" required>
+
+                    <label for="notes">Notes / Description</label>
+                    <textarea id="notes" rows="3"></textarea>
+
+                    <label for="receiptUpload">Receipt Upload</label>
+                    <input type="file" id="receiptUpload" accept="image/*">
+
+                    <label>Manager Name</label>
+                    <input type="text" id="managerName" readonly>
+                </fieldset>
+
+                <button type="submit" class="view-btn">Submit</button>
+                <button type="button" id="procCancel" class="delete-btn">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <h2 class="section-title">All Procurement Records</h2>
+    <div class="table-wrapper">
+        <table id="procTable">
+            <thead>
+                <tr>
+                    <th>Invoice ID</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Total Amount</th>
+                    <th>Supplier</th>
+                    <th>Manager</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="procTableBody"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function logout(){
+    if(confirm("Are you sure you want to log out?")){
+        alert("Logged out successfully!");
+    }
+}
+
+function userSelection(select){
+    if(select.value==="logout") logout();
+}
+</script>
+<script src="Main.js"></script>
+</body>
+</html>

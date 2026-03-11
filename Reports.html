@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Director Report | Karibu Groceries LTD</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">Director Panel</div>
+    <ul class="menu">
+        <li><a href="Dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+        <li class="active"><a href="Reports.html"><i class="fas fa-file-alt"></i><span>Reports</span></a></li>
+    </ul>
+    <div class="sidebar-logout">
+        <button onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+</div>
+
+<div class="main--content">
+    <div class="header--wrapper">
+        <div id="search--box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="searchReportInput" placeholder="Search Reports...">
+        </div>
+        <div id="user--info">
+            <img src="userphoto.png" alt="Director Photo">
+            <div class="user-details">
+                <span class="user-name"></span>
+                <span class="user-role"></span>
+            </div>
+            <select onchange="userSelection(this)">
+                <option value="">Account</option>
+                <option value="logout">Logout</option>
+            </select>
+        </div>
+    </div>
+
+    <h2 class="section-title">Company Report</h2>
+
+    <button id="downloadPDF" class="view-btn">Download PDF Report</button>
+
+    <!-- SYSTEM LOGGED IN & OUT MONITOR -->
+    <h2 class="section-title">System Logged In and Out Monitor</h2>
+    <div class="table-wrapper">
+        <table id="loginMonitorTable">
+            <thead>
+                <tr>
+                    <th>Agent ID</th>
+                    <th>Agent Name</th>
+                    <th>Agent Role</th>
+                    <th>Activity</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                </tr>
+            </thead>
+            <tbody id="loginMonitorBody"></tbody>
+        </table>
+    </div>
+
+</div>
+<script src="Main.js"></script>
+</body>
+</html>

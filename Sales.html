@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Page | Karibu Groceries LTD</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">Manager Panel</div>
+    <ul class="menu">
+        <li class="active"><a href="Sales.html"><i class="fas fa-chart-bar"></i><span>Sales</span></a></li>
+    </ul>
+    <div class="sidebar-logout">
+        <button onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+</div>
+
+<div class="main--content">
+    <div class="header--wrapper">
+        <div id="search--box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="searchSalesInput" placeholder="Search sales...">
+        </div>
+        <div id="user--info">
+            <img src="userphoto.png" alt="User Photo">
+            <div class="user-details">
+                <span class="user-name"></span>
+                <span class="user-role"></span>
+            </div>
+            <select id="user-action-select">
+                <option value="">Select Action</option>
+                <option value="logout">Logout</option>
+            </select>
+        </div>
+    </div>
+
+    <h2 class="section-title">Sales Management</h2>
+    <button id="recordSaleBtn" class="view-btn">Record New Sale</button>
+
+    <!-- Sale Type Modal -->
+    <div id="saleTypeModal" class="modal">
+        <div class="modal-content">
+            <h3>Select Sale Type</h3>
+            <button class="view-btn" id="cashSaleBtn">Cash Sale</button>
+            <button class="view-btn" id="creditSaleBtn">Credit Sale</button>
+            <button class="delete-btn" id="cancelTypeBtn">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Cash Sale Form -->
+    <div id="cashSaleForm" class="modal">
+        <div class="modal-content form-content">
+            <h3>Cash Sale Form</h3>
+            <form id="cashForm">
+                <label>Product ID</label>
+                <input type="text" id="cashSaleID" readonly>
+
+                <label>Agent Name</label>
+                <input type="text" id="cashAgent" readonly>
+
+                <label>Product Name *</label>
+                <input type="text" id="cashProductName" required>
+
+                <label>Quantity *</label>
+                <input type="number" id="cashQuantity" min="1" required>
+
+                <label>Quality</label>
+                <input type="text" id="cashQuality">
+
+                <label>Unit Price *</label>
+                <input type="number" id="cashUnitPrice" min="0" step="0.01" required>
+
+                <label>Amount</label>
+                <input type="number" id="cashAmount" readonly>
+
+                <label>Date & Time</label>
+                <input type="datetime-local" id="cashDateTime" required>
+
+                <button type="submit" class="view-btn">Submit Sale</button>
+                <button type="button" id="cashCancel" class="delete-btn">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Credit Sale Form -->
+    <div id="creditSaleForm" class="modal">
+        <div class="modal-content form-content">
+            <h3>Credit Sale Form</h3>
+            <form id="creditForm">
+                <fieldset>
+                    <legend>Sales Information</legend>
+                    <label>Sale ID / Receipt</label>
+                    <input type="text" id="creditSaleID" readonly>
+                    <label>Date & Time *</label>
+                    <input type="datetime-local" id="creditDateTime" required>
+                </fieldset>
+                <fieldset>
+                    <legend>Customer Information</legend>
+                    <label>Customer Name</label>
+                    <input type="text" id="creditCustomerName" placeholder="Optional">
+                    <label>Customer Phone</label>
+                    <input type="tel" id="creditCustomerPhone" placeholder="+256..." pattern="[\d+\- ]{7,}">
+                    <label>Customer Email</label>
+                    <input type="email" id="creditCustomerEmail" placeholder="Optional">
+                    <label>Customer Type *</label>
+                    <div class="radio">
+                        <label><input type="radio" name="customerType" required> Walk-in</label>
+                        <label><input type="radio" name="customerType" required> Regular</label>
+                        <label><input type="radio" name="customerType" required> Credit Customer</label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Product / Item Information</legend>
+                    <label>Product Name *</label>
+                    <input type="text" id="creditProductName" required>
+                    <label>Category *</label>
+                    <select id="creditCategory" required>
+                        <option value="">Select category</option>
+                        <option>Electronics</option>
+                        <option>Furniture</option>
+                        <option>Stationery</option>
+                        <option>Groceries</option>
+                        <option>Other</option>
+                    </select>
+                    <label>Quantity *</label>
+                    <input type="number" id="creditQuantity" min="1" required>
+                    <label>Unit Price *</label>
+                    <input type="number" id="creditUnitPrice" min="0" step="0.01" required>
+                    <label>Amount</label>
+                    <input type="number" id="creditAmount" readonly>
+                </fieldset>
+                <fieldset>
+                    <legend>Payment Information</legend>
+                    <label>Payment Method *</label>
+                    <div class="radio">
+                        <label><input type="radio" name="creditPayment" required> Cash</label>
+                        <label><input type="radio" name="creditPayment" required> Mobile Money</label>
+                        <label><input type="radio" name="creditPayment" required> Card</label>
+                        <label><input type="radio" name="creditPayment" required> Credit</label>
+                    </div>
+                </fieldset>
+                <label>Agent Name</label>
+                <input type="text" id="creditAgent" readonly>
+
+                <button type="submit" class="view-btn">Submit Sale</button>
+                <button type="button" id="creditCancel" class="delete-btn">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cash Sales Table -->
+    <h2 class="section-title">Cash Sales Records</h2>
+    <div class="table-wrapper">
+        <table id="cashSalesTable">
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Agent</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="cashSalesBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Credit Sales Table -->
+    <h2 class="section-title">Credit Sales Records</h2>
+    <div class="table-wrapper">
+        <table id="creditSalesTable">
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Credit Amount</th>
+                    <th>Due Date</th>
+                    <th>Agent</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="creditSalesBody"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function logout(){
+    if(confirm("Are you sure you want to log out?")){
+        sessionStorage.removeItem("loggedInUser");
+        window.location.href = "Index.html";
+    }
+}
+
+document.getElementById("user-action-select").addEventListener("change", function(){
+    if(this.value === "logout") logout()
+})
+</script>
+<script src="Main.js"></script>
+</body>
+</html>
